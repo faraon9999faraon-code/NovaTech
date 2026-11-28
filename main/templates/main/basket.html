@@ -1,0 +1,219 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}
+Basket
+{% endblock %}
+
+{% block content %}
+
+<section class="basket-page">
+
+    <div class="basket-header">
+        <p class="basket-subtitle">Your order</p>
+        <h1>Your Basket</h1>
+    </div>
+
+
+    {% if products %}
+
+        <div class="basket-layout">
+
+            <div class="basket-list">
+
+                {% for item in products %}
+
+                    <div class="basket-item">
+
+                        <a
+                            href="{% url 'product_detail' item.product.slug %}"
+                            class="basket-image"
+                        >
+                            <img
+                                src="{{ item.product.image.url }}"
+                                alt="{{ item.product.name }}"
+                            >
+                        </a>
+
+
+                        <div class="basket-info">
+
+                            <p class="basket-brand">
+                                {{ item.product.brand }}
+                            </p>
+
+                            <a
+                                href="{% url 'product_detail' item.product.slug %}"
+                                class="basket-product-name"
+                            >
+                                <h2>
+                                    {{ item.product.name }}
+                                </h2>
+                            </a>
+
+                            <p class="basket-price">
+                                {{ item.product.price }} сом
+                            </p>
+
+
+                            <div class="basket-controls">
+
+                                <div class="quantity">
+
+                                    <form
+                                        action="{% url 'decrease_basket' item.product.id %}"
+                                        method="post"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button type="submit">
+                                            −
+                                        </button>
+
+                                    </form>
+
+
+                                    <span>
+                                        {{ item.quantity }}
+                                    </span>
+
+
+                                    <form
+                                        action="{% url 'increase_basket' item.product.id %}"
+                                        method="post"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button type="submit">
+                                            +
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+
+                                <form
+                                    action="{% url 'remove_from_basket' item.product.id %}"
+                                    method="post"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        class="remove-btn"
+                                        type="submit"
+                                    >
+                                        <i class="fa-solid fa-trash"></i>
+                                        Remove
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="basket-item-total">
+
+                            <p>
+                                Item total
+                            </p>
+
+                            <strong>
+                                {{ item.total }} сом
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="basket-summary">
+
+                <h2>
+                    Order Summary
+                </h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+
+                    <strong>
+                        {{ total_price }} сом
+                    </strong>
+                </div>
+
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+
+                    <strong>
+                        Calculated at checkout
+                    </strong>
+                </div>
+
+
+                <div class="summary-total">
+
+                    <span>Total</span>
+
+                    <strong>
+                        {{ total_price }} сом
+                    </strong>
+
+                </div>
+
+
+                <button
+                    class="checkout-btn"
+                    type="button"
+                >
+                    Proceed to Checkout
+
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+
+                <a
+                    href="{% url 'home' %}"
+                    class="continue-shopping"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+
+    {% else %}
+
+        <div class="empty-basket">
+
+            <div class="empty-basket-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+            <h2>
+                Your basket is empty
+            </h2>
+
+            <p>
+                Looks like you haven't added any products yet.
+            </p>
+
+            <a href="{% url 'home' %}">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

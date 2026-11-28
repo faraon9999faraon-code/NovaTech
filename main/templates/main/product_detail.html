@@ -1,0 +1,108 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}
+{{ product.name }}
+{% endblock %}
+
+{% block content %}
+
+<section class="product-detail-page">
+
+    <div class="product-detail">
+
+        <div class="product-detail-image">
+
+            <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+            >
+
+        </div>
+
+
+        <div class="product-detail-info">
+
+            <p class="product-detail-brand">
+                {{ product.brand }}
+            </p>
+
+            <h1>
+                {{ product.name }}
+            </h1>
+
+            <p class="product-detail-description">
+                {{ product.description }}
+            </p>
+
+            <div class="product-detail-price">
+                {{ product.price }} сом
+            </div>
+
+
+            {% if product.stock > 0 %}
+
+                <div class="stock available">
+                    <i class="fa-solid fa-circle-check"></i>
+                    In stock: {{ product.stock }}
+                </div>
+
+                <form
+                    action="{% url 'add_to_basket' product.id %}"
+                    method="post"
+                    class="product-detail-form"
+                >
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        Add to Basket
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="stock unavailable">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    Out of stock
+                </div>
+
+            {% endif %}
+
+
+            <div class="product-benefits">
+
+                <div>
+                    <i class="fa-solid fa-truck-fast"></i>
+
+                    <span>
+                        Fast Delivery
+                    </span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>
+                        Secure Shopping
+                    </span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-headset"></i>
+
+                    <span>
+                        Customer Support
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

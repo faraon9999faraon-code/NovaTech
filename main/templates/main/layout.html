@@ -1,0 +1,149 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %} {% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/app.css' %}">
+</head>
+<body>
+<header class="site-header">
+
+    <div class="top-header">
+
+        <a href="{% url 'home' %}" class="brand">
+            <h1>NovaTech</h1>
+            <p>Electronic & Tech Store</p>
+        </a>
+
+        <form class="search-form" action="{% url 'search' %}" method="get">
+            <input
+                type="text"
+                name="q"
+                placeholder="Search products..."
+                autocomplete="off"
+            >
+
+            <button type="submit" title="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+
+        <div class="header-actions">
+
+{% if user.is_authenticated %}
+
+    <span class="user-name">
+        <i class="fa-solid fa-user"></i>
+        {{ user.username }}
+    </span>
+
+    <a href="{% url 'logout' %}">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </a>
+
+{% else %}
+
+    <a href="{% url 'login' %}">
+        <i class="fa-solid fa-user"></i>
+        Login
+    </a>
+
+{% endif %}
+
+            <a href="{% url 'basket' %}">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Basket
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <nav class="main-nav">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        <div class="categories-menu">
+
+            <button class="categories-btn">
+                Categories
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="categories-dropdown">
+
+                {% for category in categories %}
+
+                    <a href="{% url 'category_products' category.slug %}">
+                        {{ category.name }}
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <a href="/about">About Us</a>
+        <a href="/news">News</a>
+        <a href="/contact">Contacts</a>
+
+    </nav>
+
+</header>
+
+{% block content %}
+{% endblock %}
+
+<footer>
+
+<div class="footer">
+    <div class="footer1">
+        <h2>Society:</h2>
+
+<ul>
+    <li>
+        <a href="https://www.instagram.com/">
+            <i class="fa-brands fa-instagram"></i>
+            Instagram
+        </a>
+    </li>
+
+    <li>
+        <a href="https://www.facebook.com/">
+            <i class="fa-brands fa-facebook"></i>
+            Facebook
+        </a>
+    </li>
+
+    <li>
+        <a href="https://web.whatsapp.com/">
+            <i class="fa-brands fa-whatsapp"></i>
+            WhatsApp
+        </a>
+    </li>
+</ul>
+
+    </div>
+
+    <div class="footer2">
+        <h2>Mn-Fr 8:00-18:00</h2>
+        <p>+996 ### ### ###</p>
+        <a href=""></a>
+    </div>
+</div>
+
+</footer>
+
+
+
+</body>
+</html>
